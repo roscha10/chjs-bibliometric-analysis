@@ -121,6 +121,7 @@ def salida(fig, nombre):
     guardar(fig, FIG / f"{nombre}.pdf", VISTA / f"{nombre}.png" if VISTA else None)
 
 PERIFERIA = "#A3A3A3"
+UNIDAD = {"autores": "autores", "universidades": "instituciones"}
 
 def nucleo_periferia(G, red, etq_nucleo, n_rotulos=4, rotulo=None, escala=14, base=12, alto=17.5, ancho_nucleo=2.0, fs=8):
     """Red completa: arriba el núcleo (componente gigante), coloreado por comunidad; debajo, las componentes
@@ -176,7 +177,7 @@ def nucleo_periferia(G, red, etq_nucleo, n_rotulos=4, rotulo=None, escala=14, ba
         h.append(Line2D([0], [0], marker="o", ls="", markersize=6.5, markerfacecolor=OTRAS, markeredgecolor="white",
                         label=f"Núcleo, otras comunidades ({sum(tam[4:])})"))
     h.append(Line2D([0], [0], marker="o", ls="", markersize=6.5, markerfacecolor=PERIFERIA, markeredgecolor="white",
-                    label=f"Componentes periféricas ({len(comps) - 1})"))
+                    label=f"Periferia: {sum(len(c) for c in comps[1:])} {UNIDAD.get(red, red)} en {len(comps) - 1} componentes"))
     fig.legend(handles=h, loc="upper center", ncol=2, frameon=False, fontsize=fs, handletextpad=0.3, columnspacing=1.2,
                bbox_to_anchor=(0.5, 0.0))
     return fig
