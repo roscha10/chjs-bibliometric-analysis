@@ -27,6 +27,9 @@ def estilo():
         "axes.spines.top": False, "axes.spines.right": False, "axes.linewidth": 0.6,
         "pdf.fonttype": 42, "svg.fonttype": "none", "figure.dpi": 150, "savefig.bbox": "tight",
         "savefig.pad_inches": 0.03, "axes.formatter.use_locale": False,
+        # símbolos en cursiva ($k$, $p$) con la misma letra que el resto de la figura
+        "mathtext.fontset": "custom", "mathtext.rm": "Calibri", "mathtext.it": "Calibri:italic",
+        "mathtext.bf": "Calibri:bold",
     })
 
 def cm(x):
@@ -115,7 +118,7 @@ def etiquetar_puntos(ax, xs, ys, textos, radios_pt, fontsize=8.5, color=TINTA, o
         ocupados.append(bb)
 
 def guardar(fig, ruta_pdf, vista_png=None):
-    fig.savefig(ruta_pdf)
+    fig.savefig(ruta_pdf, dpi=400)          # resolución de las partes en imagen (nube, matrices, barras de color) para imprimir
     if vista_png:
         fig.savefig(vista_png, dpi=150)
     plt.close(fig)
